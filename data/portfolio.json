@@ -27,6 +27,18 @@
   ],
   "bookings": [
     {
+      "id": "1795734471444",
+      "name": "GISELA CORTEGANA",
+      "dni": "46337448",
+      "phone": "914526410",
+      "price": 220,
+      "transport": 0,
+      "date": "2026-11-28",
+      "type": "Producción Filmmaker / Video",
+      "notes": "fotos+video en la cena",
+      "status": "Agendada"
+    },
+    {
       "id": "1795148041592",
       "name": "Valeria",
       "dni": "61979192",
