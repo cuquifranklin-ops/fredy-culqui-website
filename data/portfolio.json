@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1795987842670",
+      "name": "Ricardo Cueva",
+      "dni": "000000",
+      "phone": "@ricardo.cuevachilon.1",
+      "price": 15,
+      "transport": 0,
+      "date": "2026-11-28",
+      "type": "Sesión Fotográfica",
+      "notes": "",
+      "status": "Agendada"
+    },
+    {
       "id": "1795914882266",
       "name": "Nayely Cruzado De la cruz",
       "dni": "61521380",
