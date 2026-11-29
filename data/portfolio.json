@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1795914882266",
+      "name": "Nayely Cruzado De la cruz",
+      "dni": "61521380",
+      "phone": "931020877",
+      "price": 70,
+      "transport": 0,
+      "date": "2026-12-04",
+      "type": "Sesión Fotográfica",
+      "notes": "Lugar no definido",
+      "status": "Agendada"
+    },
+    {
       "id": "1795734471444",
       "name": "GISELA CORTEGANA",
       "dni": "46337448",
