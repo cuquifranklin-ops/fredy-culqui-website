@@ -81,6 +81,20 @@
   ],
   "items": [
     {
+      "id": "1795915235440",
+      "title": "15 años de Tatiana",
+      "category": "15-anos",
+      "projectType": "Sesión Fotográfica",
+      "client": "Tatiana",
+      "year": "2026",
+      "description": "",
+      "type": "image",
+      "src": "assets/uploads/1795915224942_DSC06445-Editar.jpg",
+      "gallery": [],
+      "tags": [],
+      "featured": true
+    },
+    {
       "id": "1795106856133",
       "title": "Cine v4",
       "category": "fotos",
