@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1796614593397",
+      "name": "Miguel Valverde",
+      "dni": "0000000",
+      "phone": "944423654",
+      "price": 50,
+      "transport": 0,
+      "date": "2026-12-06",
+      "type": "Sesión Fotográfica",
+      "notes": "Santa Apolonia",
+      "status": "Agendada"
+    },
+    {
       "id": "1796614203601",
       "name": "Tatiana Cabanillas",
       "dni": "61259388",
