@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1796615371168",
+      "name": "Ruth Cortegana",
+      "dni": "000000",
+      "phone": "932523038",
+      "price": 100,
+      "transport": 0,
+      "date": "2026-12-08",
+      "type": "Sesión Fotográfica",
+      "notes": "Sesión Navideña",
+      "status": "Agendada"
+    },
+    {
       "id": "1796614593397",
       "name": "Miguel Valverde",
       "dni": "0000000",
