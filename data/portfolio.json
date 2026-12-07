@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1796614203601",
+      "name": "Tatiana Cabanillas",
+      "dni": "61259388",
+      "phone": "902793340",
+      "price": 40,
+      "transport": 0,
+      "date": "2026-12-07",
+      "type": "Sesión Fotográfica",
+      "notes": "Santa Apolonia",
+      "status": "Agendada"
+    },
+    {
       "id": "1795987876559",
       "name": "Ricardo Cueva",
       "dni": "000000",
