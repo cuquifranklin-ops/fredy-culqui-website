@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1797020405344",
+      "name": "Jhunior Bustamante Acuña",
+      "dni": "72675857",
+      "phone": "965073600",
+      "price": 100,
+      "transport": 0,
+      "date": "2026-12-13",
+      "type": "Sesión Fotográfica",
+      "notes": "no definido",
+      "status": "Agendada"
+    },
+    {
       "id": "1796615371168",
       "name": "Ruth Cortegana",
       "dni": "000000",
