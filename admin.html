@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         .admin-topbar {
             background: #050505;
@@ -182,7 +183,54 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 0.75rem;
-            margin-bottom: 1.15rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== FILTRO DE PERIODO (DÍA, SEMANA, MES, AÑO) ===== */
+        .period-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            background: #0a0a0a;
+            border: 1px solid var(--border-color);
+            padding: 0.6rem;
+            border-radius: 8px;
+            margin-bottom: 1.1rem;
+        }
+
+        .period-btn {
+            background: transparent;
+            color: var(--secondary);
+            border: 1px solid transparent;
+            padding: 0.42rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .period-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .period-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .period-date-input {
+            margin-left: auto;
+            background: #121212;
+            border: 1px solid var(--border-color);
+            color: #ffffff;
+            padding: 0.4rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-family: inherit;
         }
 
         .filter-mini-row {
@@ -327,6 +375,13 @@
             margin-bottom: 1.25rem;
         }
 
+        .finance-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
         .income-box {
             background: #0a0a0a;
             border: 1px solid var(--border-color);
@@ -339,6 +394,14 @@
             background: linear-gradient(145deg, rgba(225, 29, 72, 0.14) 0%, #0a0a0a 100%);
         }
 
+        .income-box.positive-box {
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+
+        .income-box.expense-box {
+            border-color: rgba(245, 158, 11, 0.45);
+        }
+
         .income-box span {
             display: block;
             font-size: 0.76rem;
@@ -349,12 +412,95 @@
         }
 
         .income-box strong {
-            font-size: 1.25rem;
+            font-size: 1.22rem;
             color: #ffffff;
         }
 
         .income-box.total-highlight strong {
             color: #ff5c7c;
+        }
+
+        .income-box.positive-box strong {
+            color: #34d399;
+        }
+
+        .income-box.expense-box strong {
+            color: #fbbf24;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 1rem;
+            margin-top: 1.15rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .chart-card {
+            background: #0a0a0a;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-card h3 {
+            font-size: 0.9rem;
+            color: #e5e5e5;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .chart-canvas-wrap {
+            position: relative;
+            flex: 1;
+            min-height: 195px;
+        }
+
+        .expenses-table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: #0a0a0a;
+        }
+
+        .expenses-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .expenses-table th,
+        .expenses-table td {
+            padding: 0.65rem 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .expenses-table th {
+            color: var(--secondary);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .btn-mini-del {
+            background: rgba(225, 29, 72, 0.16);
+            color: #fda4af;
+            border: 1px solid rgba(225, 29, 72, 0.45);
+            border-radius: 5px;
+            padding: 0.25rem 0.5rem;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+
+        .btn-mini-del:hover {
+            background: var(--accent);
+            color: #ffffff;
         }
 
         .bookings-grid {
@@ -435,8 +581,14 @@
             .form-row-2 {
                 grid-template-columns: 1fr;
             }
-            .income-summary-grid {
+            .income-summary-grid,
+            .finance-summary-grid,
+            .charts-grid {
                 grid-template-columns: 1fr;
+            }
+            .period-date-input {
+                margin-left: 0;
+                width: 100%;
             }
         }
     </style>
@@ -573,7 +725,48 @@
                 </form>
             </div>
 
-            <!-- 4. SUBIR / EDITAR PROYECTO -->
+            <!-- 4. REGISTRAR GASTO / SALIDA DE DINERO -->
+            <div class="panel-card">
+                <h2><i class="fas fa-receipt"></i> Registrar Gasto / Control de Dinero</h2>
+                <p style="color: var(--secondary); font-size: 0.84rem; margin-bottom: 1rem;">
+                    Anota tus gastos (movilidad, equipo, revelado, comida, etc.) sin modificar tus sesiones guardadas en GitHub.
+                </p>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label>Concepto / Detalle del Gasto *</label>
+                        <input type="text" id="expenseConcept" required placeholder="Ej: Taxi a locación / Batería cámara / Impresión">
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Monto (S/.) *</label>
+                            <input type="number" id="expenseAmount" required min="0.01" step="0.01" placeholder="Ej: 25.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha del Gasto *</label>
+                            <input type="date" id="expenseDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Categoría de Gasto</label>
+                        <select id="expenseCategory">
+                            <option value="Movilidad / Pasajes">Movilidad / Pasajes</option>
+                            <option value="Equipo / Accesorios">Equipo / Accesorios</option>
+                            <option value="Producción / Locación">Producción / Locación</option>
+                            <option value="Alimentación">Alimentación</option>
+                            <option value="Marketing / Software">Marketing / Software</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-outline" style="width:100%;">
+                        <i class="fas fa-minus-circle"></i> Registrar Gasto
+                    </button>
+                </form>
+            </div>
+
+            <!-- 5. SUBIR / EDITAR PROYECTO -->
             <div class="panel-card">
                 <h2 id="formCardTitle"><i class="fas fa-cloud-upload-alt"></i> Subir Nuevo Proyecto</h2>
                 <div id="statusBox" class="status-box"></div>
@@ -673,11 +866,23 @@
             </div>
         </div>
 
-        <!-- COLUMNA DERECHA: LISTADO, FILTROS Y SESIONES AGENDADAS -->
+        <!-- COLUMNA DERECHA: FILTRO POR PERIODO, GRÁFICOS, SESIONES Y PROYECTOS -->
         <div>
+            <!-- SESIONES AGENDADAS + FILTRO DÍA/SEMANA/MES/AÑO -->
             <div class="panel-card">
                 <div class="list-toolbar">
                     <h2 style="margin: 0;"><i class="fas fa-calendar-alt"></i> Sesiones Agendadas (<span id="bookingsCount">0</span>)</h2>
+                    <span id="periodLabelBadge" style="font-size: 0.78rem; color: var(--secondary);">Filtro: Todo</span>
+                </div>
+
+                <!-- BARRA DE FILTRO DÍA / SEMANA / MES / AÑO -->
+                <div class="period-bar">
+                    <button type="button" class="period-btn active" data-period="all">Todo</button>
+                    <button type="button" class="period-btn" data-period="day">Día</button>
+                    <button type="button" class="period-btn" data-period="week">Semana</button>
+                    <button type="button" class="period-btn" data-period="month">Mes</button>
+                    <button type="button" class="period-btn" data-period="year">Año</button>
+                    <input type="date" id="periodAnchorDate" class="period-date-input" title="Fecha de referencia para filtrar">
                 </div>
 
                 <div class="income-summary-grid">
@@ -700,6 +905,65 @@
                 </div>
             </div>
 
+            <!-- CONTROL DE DINERO + GRÁFICOS DE INGRESOS Y GASTOS -->
+            <div class="panel-card">
+                <div class="list-toolbar">
+                    <h2 style="margin: 0;"><i class="fas fa-chart-line"></i> Control de Dinero y Gráficos</h2>
+                </div>
+
+                <div class="finance-summary-grid">
+                    <div class="income-box positive-box">
+                        <span>Ingresos (Sesión + Pasaje)</span>
+                        <strong id="financeIncomeTotal">S/ 0.00</strong>
+                    </div>
+                    <div class="income-box expense-box">
+                        <span>Gastos Registrados</span>
+                        <strong id="financeExpenseTotal">S/ 0.00</strong>
+                    </div>
+                    <div class="income-box total-highlight">
+                        <span>Balance Neto</span>
+                        <strong id="financeBalanceTotal">S/ 0.00</strong>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Ingresos vs. Gastos</h3>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="incomeExpenseChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> Gastos por Categoría</h3>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="expenseCategoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expenses-table-wrap">
+                    <table class="expenses-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Concepto</th>
+                                <th>Categoría</th>
+                                <th>Monto</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="expensesTableBody">
+                            <tr>
+                                <td colspan="5" style="color: var(--secondary); text-align:center; padding: 1rem;">
+                                    No hay gastos registrados en este periodo.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PROYECTOS PUBLICADOS -->
             <div class="panel-card">
                 <div class="list-toolbar">
                     <h2 style="margin: 0;"><i class="fas fa-layer-group"></i> Proyectos Publicados (<span id="itemsCount">0</span>)</h2>
@@ -723,5 +987,349 @@
     </main>
 
     <script src="js/admin.js"></script>
+    <script>
+    (function () {
+        const EXPENSES_KEY = 'fredy_culqui_expenses_v1';
+
+        let currentPeriod = 'all';
+        let incomeExpenseChart = null;
+        let expenseCategoryChart = null;
+
+        const periodAnchorInput = document.getElementById('periodAnchorDate');
+        const expenseDateInput = document.getElementById('expenseDate');
+        const periodLabelBadge = document.getElementById('periodLabelBadge');
+        const expenseForm = document.getElementById('expenseForm');
+        const expensesTableBody = document.getElementById('expensesTableBody');
+
+        function toLocalDateStr(dateObj = new Date()) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseDateSafe(rawDate) {
+            if (!rawDate) return null;
+            const str = String(rawDate).trim();
+            const match = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (match) {
+                return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+            }
+            const parsed = new Date(str);
+            return Number.isNaN(parsed.getTime()) ? null : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+        }
+
+        function getStartOfWeek(dateObj) {
+            const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+            const day = d.getDay(); // 0 = dom, 1 = lun ...
+            const diff = day === 0 ? -6 : 1 - day; // lunes como inicio de semana
+            d.setDate(d.getDate() + diff);
+            return d;
+        }
+
+        function isInSelectedPeriod(rawDate, period, anchorDate) {
+            if (period === 'all') return true;
+            const d = parseDateSafe(rawDate);
+            if (!d) return false;
+
+            if (period === 'day') {
+                return (
+                    d.getFullYear() === anchorDate.getFullYear() &&
+                    d.getMonth() === anchorDate.getMonth() &&
+                    d.getDate() === anchorDate.getDate()
+                );
+            }
+
+            if (period === 'week') {
+                const start = getStartOfWeek(anchorDate);
+                const end = new Date(start);
+                end.setDate(start.getDate() + 6);
+                return d >= start && d <= end;
+            }
+
+            if (period === 'month') {
+                return d.getFullYear() === anchorDate.getFullYear() && d.getMonth() === anchorDate.getMonth();
+            }
+
+            if (period === 'year') {
+                return d.getFullYear() === anchorDate.getFullYear();
+            }
+
+            return true;
+        }
+
+        function getPeriodTitle(period, anchorDate) {
+            const formatted = toLocalDateStr(anchorDate);
+            const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            if (period === 'day') return `Día: ${formatted}`;
+            if (period === 'week') {
+                const s = getStartOfWeek(anchorDate);
+                const e = new Date(s);
+                e.setDate(s.getDate() + 6);
+                return `Semana: ${toLocalDateStr(s)} a ${toLocalDateStr(e)}`;
+            }
+            if (period === 'month') return `Mes: ${months[anchorDate.getMonth()]} ${anchorDate.getFullYear()}`;
+            if (period === 'year') return `Año: ${anchorDate.getFullYear()}`;
+            return 'Periodo: Todo';
+        }
+
+        function loadExpenses() {
+            try {
+                const raw = localStorage.getItem(EXPENSES_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveExpenses(arr) {
+            localStorage.setItem(EXPENSES_KEY, JSON.stringify(arr));
+        }
+
+        function extractBookingDate(cardEl) {
+            const text = cardEl.innerText || '';
+            const isoMatch = text.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+            if (isoMatch) return isoMatch[1];
+
+            const slashMatch = text.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d{2})\b/);
+            if (slashMatch) {
+                const d = slashMatch[1].padStart(2, '0');
+                const m = slashMatch[2].padStart(2, '0');
+                return `${slashMatch[3]}-${m}-${d}`;
+            }
+            return '';
+        }
+
+        function extractBookingAmounts(cardEl) {
+            const text = cardEl.innerText || '';
+            const priceMatch = text.match(/(?:Sesión|Precio)[^0-9]*([0-9]+(?:[.,][0-9]{1,2})?)/i);
+            const transportMatch = text.match(/(?:Pasaje|Movilidad)[^0-9]*([0-9]+(?:[.,][0-9]{1,2})?)/i);
+
+            const sessionAmount = priceMatch ? parseFloat(priceMatch[1].replace(',', '.')) || 0 : 0;
+            const transportAmount = transportMatch ? parseFloat(transportMatch[1].replace(',', '.')) || 0 : 0;
+            return { sessionAmount, transportAmount };
+        }
+
+        function formatMoney(num) {
+            return `S/ ${(Number(num) || 0).toFixed(2)}`;
+        }
+
+        function renderCharts(incomeTotal, expenseTotal, filteredExpenses) {
+            const barCtx = document.getElementById('incomeExpenseChart');
+            const pieCtx = document.getElementById('expenseCategoryChart');
+            if (!barCtx || !pieCtx || typeof Chart === 'undefined') return;
+
+            if (incomeExpenseChart) incomeExpenseChart.destroy();
+            if (expenseCategoryChart) expenseCategoryChart.destroy();
+
+            incomeExpenseChart = new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Ingresos', 'Gastos', 'Balance Neto'],
+                    datasets: [{
+                        label: 'Monto (S/.)',
+                        data: [
+                            Number(incomeTotal.toFixed(2)),
+                            Number(expenseTotal.toFixed(2)),
+                            Number((incomeTotal - expenseTotal).toFixed(2))
+                        ],
+                        backgroundColor: [
+                            'rgba(16, 185, 129, 0.75)',
+                            'rgba(245, 158, 11, 0.75)',
+                            'rgba(225, 29, 72, 0.75)'
+                        ],
+                        borderColor: ['#10b981', '#f59e0b', '#e11d48'],
+                        borderWidth: 1,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#d4d4d4' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+                        y: { ticks: { color: '#d4d4d4' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+                    }
+                }
+            });
+
+            const byCat = {};
+            filteredExpenses.forEach(exp => {
+                const cat = exp.category || 'Otros';
+                byCat[cat] = (byCat[cat] || 0) + (parseFloat(exp.amount) || 0);
+            });
+
+            const catLabels = Object.keys(byCat);
+            const catValues = Object.values(byCat);
+
+            expenseCategoryChart = new Chart(pieCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: catLabels.length ? catLabels : ['Sin gastos'],
+                    datasets: [{
+                        data: catValues.length ? catValues : [1],
+                        backgroundColor: catValues.length
+                            ? ['#e11d48', '#f59e0b', '#3b82f6', '#10b981', '#a855f7', '#64748b']
+                            : ['rgba(255,255,255,0.12)'],
+                        borderColor: '#0a0a0a',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#d4d4d4', boxWidth: 12, font: { size: 11 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function refreshDashboard() {
+            const anchorDate = parseDateSafe(periodAnchorInput.value) || new Date();
+            periodLabelBadge.textContent = getPeriodTitle(currentPeriod, anchorDate);
+
+            // 1. Filtrar tarjetas de sesiones agendadas sin alterar su contenido original
+            const bookingsContainer = document.getElementById('adminBookingsList');
+            const cards = Array.from(bookingsContainer.querySelectorAll('.booking-card'));
+
+            let visibleCount = 0;
+            let totalSessions = 0;
+            let totalTransport = 0;
+
+            cards.forEach(card => {
+                const bookingDate = extractBookingDate(card);
+                const matches = isInSelectedPeriod(bookingDate, currentPeriod, anchorDate);
+                card.style.display = matches ? '' : 'none';
+
+                if (matches) {
+                    visibleCount++;
+                    const { sessionAmount, transportAmount } = extractBookingAmounts(card);
+                    totalSessions += sessionAmount;
+                    totalTransport += transportAmount;
+                }
+            });
+
+            const totalGeneral = totalSessions + totalTransport;
+            const countEl = document.getElementById('bookingsCount');
+            const sessEl = document.getElementById('totalSessionsAmount');
+            const transEl = document.getElementById('totalTransportAmount');
+            const genEl = document.getElementById('totalOverallAmount');
+
+            if (countEl && cards.length > 0) countEl.textContent = String(visibleCount);
+            if (sessEl) sessEl.textContent = formatMoney(totalSessions);
+            if (transEl) transEl.textContent = formatMoney(totalTransport);
+            if (genEl) genEl.textContent = formatMoney(totalGeneral);
+
+            // 2. Filtrar gastos y actualizar finanzas + gráficos
+            const allExpenses = loadExpenses();
+            const filteredExpenses = allExpenses.filter(exp => isInSelectedPeriod(exp.date, currentPeriod, anchorDate));
+            const totalExpenses = filteredExpenses.reduce((acc, item) => acc + (parseFloat(item.amount) || 0), 0);
+            const netBalance = totalGeneral - totalExpenses;
+
+            document.getElementById('financeIncomeTotal').textContent = formatMoney(totalGeneral);
+            document.getElementById('financeExpenseTotal').textContent = formatMoney(totalExpenses);
+            document.getElementById('financeBalanceTotal').textContent = formatMoney(netBalance);
+
+            if (!filteredExpenses.length) {
+                expensesTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="color: var(--secondary); text-align:center; padding: 1rem;">
+                            No hay gastos registrados en este periodo.
+                        </td>
+                    </tr>`;
+            } else {
+                expensesTableBody.innerHTML = filteredExpenses
+                    .slice()
+                    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+                    .map(exp => `
+                        <tr>
+                            <td>${exp.date || '-'}</td>
+                            <td>${exp.concept}</td>
+                            <td>${exp.category}</td>
+                            <td style="color:#fbbf24; font-weight:600;">${formatMoney(exp.amount)}</td>
+                            <td style="text-align:right;">
+                                <button type="button" class="btn-mini-del" data-exp-id="${exp.id}" title="Eliminar gasto">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+            }
+
+            renderCharts(totalGeneral, totalExpenses, filteredExpenses);
+        }
+
+        // Eventos de botones Día / Semana / Mes / Año / Todo
+        document.querySelectorAll('.period-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentPeriod = btn.dataset.period || 'all';
+                refreshDashboard();
+            });
+        });
+
+        periodAnchorInput.addEventListener('change', refreshDashboard);
+
+        // Registrar nuevo gasto
+        expenseForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const concept = document.getElementById('expenseConcept').value.trim();
+            const amount = parseFloat(document.getElementById('expenseAmount').value);
+            const date = document.getElementById('expenseDate').value;
+            const category = document.getElementById('expenseCategory').value;
+
+            if (!concept || Number.isNaN(amount) || amount <= 0 || !date) return;
+
+            const expenses = loadExpenses();
+            expenses.push({
+                id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                concept,
+                amount,
+                date,
+                category
+            });
+            saveExpenses(expenses);
+            expenseForm.reset();
+            expenseDateInput.value = toLocalDateStr();
+            refreshDashboard();
+        });
+
+        // Eliminar gasto
+        expensesTableBody.addEventListener('click', (e) => {
+            const delBtn = e.target.closest('.btn-mini-del');
+            if (!delBtn) return;
+            const id = delBtn.dataset.expId;
+            const updated = loadExpenses().filter(item => item.id !== id);
+            saveExpenses(updated);
+            refreshDashboard();
+        });
+
+        // Inicialización y observación cuando admin.js cargue las sesiones desde GitHub
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = toLocalDateStr();
+            if (!periodAnchorInput.value) periodAnchorInput.value = today;
+            if (!expenseDateInput.value) expenseDateInput.value = today;
+
+            refreshDashboard();
+
+            const bookingsContainer = document.getElementById('adminBookingsList');
+            if (bookingsContainer) {
+                const observer = new MutationObserver(() => {
+                    refreshDashboard();
+                });
+                observer.observe(bookingsContainer, { childList: true, subtree: true });
+            }
+        });
+    })();
+    </script>
 </body>
 </html>
