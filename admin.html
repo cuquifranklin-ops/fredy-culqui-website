@@ -23,19 +23,9 @@
             z-index: 50;
         }
 
-        .admin-topbar h1 {
-            font-size: 1.35rem;
-        }
-
-        .admin-topbar h1 span {
-            color: var(--accent);
-        }
-
-        .topbar-actions {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
+        .admin-topbar h1 { font-size: 1.35rem; }
+        .admin-topbar h1 span { color: var(--accent); }
+        .topbar-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
         .admin-main {
             max-width: 1320px;
@@ -63,9 +53,7 @@
             gap: 0.6rem;
         }
 
-        .panel-card h2 i {
-            color: var(--accent);
-        }
+        .panel-card h2 i { color: var(--accent); }
 
         .form-row-2 {
             display: grid;
@@ -73,10 +61,7 @@
             gap: 0.85rem;
         }
 
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
+        .form-group { margin-bottom: 1rem; }
         .form-group label {
             display: block;
             margin-bottom: 0.4rem;
@@ -186,7 +171,7 @@
             margin-bottom: 1rem;
         }
 
-        /* ===== FILTRO DE PERIODO (DÍA, SEMANA, MES, AÑO) ===== */
+        /* ===== BARRA DE FILTRO DÍA / SEMANA / MES / AÑO ===== */
         .period-bar {
             display: flex;
             flex-wrap: wrap;
@@ -194,7 +179,7 @@
             align-items: center;
             background: #0a0a0a;
             border: 1px solid var(--border-color);
-            padding: 0.6rem;
+            padding: 0.65rem;
             border-radius: 8px;
             margin-bottom: 1.1rem;
         }
@@ -203,7 +188,7 @@
             background: transparent;
             color: var(--secondary);
             border: 1px solid transparent;
-            padding: 0.42rem 0.8rem;
+            padding: 0.42rem 0.75rem;
             border-radius: 6px;
             font-size: 0.82rem;
             font-weight: 600;
@@ -222,15 +207,22 @@
             border-color: var(--accent);
         }
 
+        .period-select,
         .period-date-input {
-            margin-left: auto;
             background: #121212;
             border: 1px solid var(--border-color);
             color: #ffffff;
             padding: 0.4rem 0.65rem;
             border-radius: 6px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-family: inherit;
+        }
+
+        .period-controls-right {
+            margin-left: auto;
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
         }
 
         .filter-mini-row {
@@ -317,16 +309,8 @@
             font-size: 0.7rem;
         }
 
-        .admin-item-body h4 {
-            font-size: 0.96rem;
-            margin: 0.25rem 0;
-        }
-
-        .admin-item-body p {
-            font-size: 0.8rem;
-            color: var(--secondary);
-            margin-bottom: 0.75rem;
-        }
+        .admin-item-body h4 { font-size: 0.96rem; margin: 0.25rem 0; }
+        .admin-item-body p { font-size: 0.8rem; color: var(--secondary); margin-bottom: 0.75rem; }
 
         .admin-item-actions {
             display: flex;
@@ -334,11 +318,7 @@
             flex-wrap: wrap;
         }
 
-        .btn-sm {
-            padding: 0.42rem 0.65rem;
-            font-size: 0.78rem;
-            flex: 1;
-        }
+        .btn-sm { padding: 0.42rem 0.65rem; font-size: 0.78rem; flex: 1; }
 
         .btn-danger {
             background: rgba(225, 29, 72, 0.15);
@@ -367,14 +347,8 @@
             border: 1px solid var(--border-color);
         }
 
-        /* ===== RESUMEN DE INGRESOS Y SESIONES AGENDADAS ===== */
-        .income-summary-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.75rem;
-            margin-bottom: 1.25rem;
-        }
-
+        /* ===== RESUMEN DE INGRESOS Y FINANZAS ===== */
+        .income-summary-grid,
         .finance-summary-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -394,13 +368,8 @@
             background: linear-gradient(145deg, rgba(225, 29, 72, 0.14) 0%, #0a0a0a 100%);
         }
 
-        .income-box.positive-box {
-            border-color: rgba(16, 185, 129, 0.45);
-        }
-
-        .income-box.expense-box {
-            border-color: rgba(245, 158, 11, 0.45);
-        }
+        .income-box.positive-box { border-color: rgba(16, 185, 129, 0.45); }
+        .income-box.expense-box { border-color: rgba(245, 158, 11, 0.45); }
 
         .income-box span {
             display: block;
@@ -411,22 +380,10 @@
             letter-spacing: 0.5px;
         }
 
-        .income-box strong {
-            font-size: 1.22rem;
-            color: #ffffff;
-        }
-
-        .income-box.total-highlight strong {
-            color: #ff5c7c;
-        }
-
-        .income-box.positive-box strong {
-            color: #34d399;
-        }
-
-        .income-box.expense-box strong {
-            color: #fbbf24;
-        }
+        .income-box strong { font-size: 1.22rem; color: #ffffff; }
+        .income-box.total-highlight strong { color: #ff5c7c; }
+        .income-box.positive-box strong { color: #34d399; }
+        .income-box.expense-box strong { color: #fbbf24; }
 
         .charts-grid {
             display: grid;
@@ -455,11 +412,7 @@
             gap: 0.45rem;
         }
 
-        .chart-canvas-wrap {
-            position: relative;
-            flex: 1;
-            min-height: 195px;
-        }
+        .chart-canvas-wrap { position: relative; flex: 1; min-height: 195px; }
 
         .expenses-table-wrap {
             overflow-x: auto;
@@ -498,14 +451,11 @@
             font-size: 0.75rem;
         }
 
-        .btn-mini-del:hover {
-            background: var(--accent);
-            color: #ffffff;
-        }
+        .btn-mini-del:hover { background: var(--accent); color: #ffffff; }
 
         .bookings-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
             gap: 1rem;
         }
 
@@ -528,11 +478,7 @@
             gap: 0.5rem;
         }
 
-        .booking-top h4 {
-            font-size: 1rem;
-            color: #ffffff;
-            margin-bottom: 0.2rem;
-        }
+        .booking-top h4 { font-size: 1rem; color: #ffffff; margin-bottom: 0.2rem; }
 
         .booking-status {
             font-size: 0.7rem;
@@ -561,6 +507,21 @@
             margin-right: 0.35rem;
         }
 
+        .dual-dates-box {
+            margin-top: 0.35rem;
+            padding: 0.45rem 0.65rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            font-size: 0.78rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.22rem;
+        }
+
+        .dual-dates-box span strong { color: #ffffff; }
+        .dual-dates-box .programmed-tag strong { color: #ff6b8b; }
+
         .booking-money-pill {
             margin-top: 0.45rem;
             padding: 0.5rem 0.65rem;
@@ -574,22 +535,89 @@
             gap: 0.35rem;
         }
 
+        .booking-card-actions {
+            display: flex;
+            gap: 0.45rem;
+            align-items: center;
+        }
+
+        .btn-edit-booking {
+            background: rgba(59, 130, 246, 0.16);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            border-radius: 6px;
+            padding: 0.45rem 0.65rem;
+            cursor: pointer;
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-edit-booking:hover {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        /* ===== MODAL DE EDICIÓN DE SESIÓN ===== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 200;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-box {
+            background: #111111;
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 540px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
         @media (max-width: 980px) {
-            .admin-main {
-                grid-template-columns: 1fr;
-            }
-            .form-row-2 {
-                grid-template-columns: 1fr;
-            }
+            .admin-main { grid-template-columns: 1fr; }
+            .form-row-2 { grid-template-columns: 1fr; }
             .income-summary-grid,
             .finance-summary-grid,
-            .charts-grid {
-                grid-template-columns: 1fr;
-            }
-            .period-date-input {
-                margin-left: 0;
-                width: 100%;
-            }
+            .charts-grid { grid-template-columns: 1fr; }
+            .period-controls-right { margin-left: 0; width: 100%; }
         }
     </style>
 </head>
@@ -668,7 +696,7 @@
             <div class="panel-card">
                 <h2><i class="fas fa-calendar-plus"></i> Agendar Sesión</h2>
                 <p style="color: var(--secondary); font-size: 0.84rem; margin-bottom: 1rem;">
-                    Registra los datos del cliente, el precio de la sesión y el pasaje por separado.
+                    Registra los datos del cliente, la fecha en que se agenda, la fecha programada, precio y pasaje.
                 </p>
                 <form id="bookingForm">
                     <div class="form-group">
@@ -700,18 +728,23 @@
 
                     <div class="form-row-2">
                         <div class="form-group">
-                            <label>Fecha de Sesión</label>
-                            <input type="date" id="bookingDate">
+                            <label>Fecha en que se Agendó</label>
+                            <input type="date" id="bookingCreatedDate">
                         </div>
                         <div class="form-group">
-                            <label>Tipo de Sesión</label>
-                            <select id="bookingType">
-                                <option value="Sesión Fotográfica">Sesión Fotográfica</option>
-                                <option value="Producción Filmmaker / Video">Producción Filmmaker / Video</option>
-                                <option value="15 Años / Evento">15 Años / Evento</option>
-                                <option value="Retrato Editorial / Marca">Retrato Editorial / Marca</option>
-                            </select>
+                            <label>Fecha Programada de Sesión *</label>
+                            <input type="date" id="bookingDate" required>
                         </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Sesión</label>
+                        <select id="bookingType">
+                            <option value="Sesión Fotográfica">Sesión Fotográfica</option>
+                            <option value="Producción Filmmaker / Video">Producción Filmmaker / Video</option>
+                            <option value="15 Años / Evento">15 Años / Evento</option>
+                            <option value="Retrato Editorial / Marca">Retrato Editorial / Marca</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
@@ -872,7 +905,7 @@
             <div class="panel-card">
                 <div class="list-toolbar">
                     <h2 style="margin: 0;"><i class="fas fa-calendar-alt"></i> Sesiones Agendadas (<span id="bookingsCount">0</span>)</h2>
-                    <span id="periodLabelBadge" style="font-size: 0.78rem; color: var(--secondary);">Filtro: Todo</span>
+                    <span id="periodLabelBadge" style="font-size: 0.78rem; color: var(--secondary);">Periodo: Todo</span>
                 </div>
 
                 <!-- BARRA DE FILTRO DÍA / SEMANA / MES / AÑO -->
@@ -882,7 +915,14 @@
                     <button type="button" class="period-btn" data-period="week">Semana</button>
                     <button type="button" class="period-btn" data-period="month">Mes</button>
                     <button type="button" class="period-btn" data-period="year">Año</button>
-                    <input type="date" id="periodAnchorDate" class="period-date-input" title="Fecha de referencia para filtrar">
+
+                    <div class="period-controls-right">
+                        <select id="periodDateField" class="period-select" title="Elegir qué fecha filtrar">
+                            <option value="programmed">Por Fecha Programada</option>
+                            <option value="booked">Por Fecha en que se Agendó</option>
+                        </select>
+                        <input type="date" id="periodAnchorDate" class="period-date-input" title="Fecha de referencia para filtrar">
+                    </div>
                 </div>
 
                 <div class="income-summary-grid">
@@ -986,20 +1026,102 @@
         </div>
     </main>
 
+    <!-- MODAL PARA EDITAR SESIÓN -->
+    <div class="modal-backdrop" id="editBookingModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit" style="color: var(--accent);"></i> Editar Sesión Agendada</h3>
+                <button type="button" class="modal-close" id="closeEditModalBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="editBookingForm">
+                <input type="hidden" id="editCardKey">
+
+                <div class="form-group">
+                    <label>Nombre Completo *</label>
+                    <input type="text" id="editBookingName" required>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Número de DNI *</label>
+                        <input type="text" id="editBookingDni" required maxlength="12">
+                    </div>
+                    <div class="form-group">
+                        <label>Número (Celular / WhatsApp) *</label>
+                        <input type="text" id="editBookingPhone" required>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Precio Sesión (S/.) *</label>
+                        <input type="number" id="editBookingPrice" required min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Pasaje (S/.)</label>
+                        <input type="number" id="editBookingTransport" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Fecha en que se Agendó *</label>
+                        <input type="date" id="editBookingCreatedDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Programada de Sesión *</label>
+                        <input type="date" id="editBookingDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Sesión</label>
+                    <select id="editBookingType">
+                        <option value="Sesión Fotográfica">Sesión Fotográfica</option>
+                        <option value="Producción Filmmaker / Video">Producción Filmmaker / Video</option>
+                        <option value="15 Años / Evento">15 Años / Evento</option>
+                        <option value="Retrato Editorial / Marca">Retrato Editorial / Marca</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Notas / Locación / Paquete</label>
+                    <input type="text" id="editBookingNotes">
+                </div>
+
+                <div style="display:flex; gap:0.6rem; margin-top:1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                    <button type="button" id="cancelEditModalBtn" class="btn btn-outline">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="js/admin.js"></script>
     <script>
     (function () {
         const EXPENSES_KEY = 'fredy_culqui_expenses_v1';
+        const BOOKING_OVERRIDES_KEY = 'fredy_culqui_booking_overrides_v1';
 
         let currentPeriod = 'all';
         let incomeExpenseChart = null;
         let expenseCategoryChart = null;
+        let isRefreshing = false;
 
         const periodAnchorInput = document.getElementById('periodAnchorDate');
+        const periodDateFieldSelect = document.getElementById('periodDateField');
         const expenseDateInput = document.getElementById('expenseDate');
+        const bookingCreatedDateInput = document.getElementById('bookingCreatedDate');
         const periodLabelBadge = document.getElementById('periodLabelBadge');
         const expenseForm = document.getElementById('expenseForm');
         const expensesTableBody = document.getElementById('expensesTableBody');
+
+        const editModal = document.getElementById('editBookingModal');
+        const editForm = document.getElementById('editBookingForm');
 
         function toLocalDateStr(dateObj = new Date()) {
             const y = dateObj.getFullYear();
@@ -1016,13 +1138,15 @@
                 return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
             }
             const parsed = new Date(str);
-            return Number.isNaN(parsed.getTime()) ? null : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+            return Number.isNaN(parsed.getTime())
+                ? null
+                : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
         }
 
         function getStartOfWeek(dateObj) {
             const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-            const day = d.getDay(); // 0 = dom, 1 = lun ...
-            const diff = day === 0 ? -6 : 1 - day; // lunes como inicio de semana
+            const day = d.getDay();
+            const diff = day === 0 ? -6 : 1 - day;
             d.setDate(d.getDate() + diff);
             return d;
         }
@@ -1039,81 +1163,205 @@
                     d.getDate() === anchorDate.getDate()
                 );
             }
-
             if (period === 'week') {
                 const start = getStartOfWeek(anchorDate);
                 const end = new Date(start);
                 end.setDate(start.getDate() + 6);
                 return d >= start && d <= end;
             }
-
             if (period === 'month') {
                 return d.getFullYear() === anchorDate.getFullYear() && d.getMonth() === anchorDate.getMonth();
             }
-
             if (period === 'year') {
                 return d.getFullYear() === anchorDate.getFullYear();
             }
-
             return true;
         }
 
-        function getPeriodTitle(period, anchorDate) {
+        function getPeriodTitle(period, anchorDate, dateField) {
             const formatted = toLocalDateStr(anchorDate);
             const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-            if (period === 'day') return `Día: ${formatted}`;
+            const modeLabel = dateField === 'booked' ? 'Fecha agendada' : 'Fecha programada';
+            if (period === 'day') return `${modeLabel} · Día: ${formatted}`;
             if (period === 'week') {
                 const s = getStartOfWeek(anchorDate);
                 const e = new Date(s);
                 e.setDate(s.getDate() + 6);
-                return `Semana: ${toLocalDateStr(s)} a ${toLocalDateStr(e)}`;
+                return `${modeLabel} · Semana: ${toLocalDateStr(s)} a ${toLocalDateStr(e)}`;
             }
-            if (period === 'month') return `Mes: ${months[anchorDate.getMonth()]} ${anchorDate.getFullYear()}`;
-            if (period === 'year') return `Año: ${anchorDate.getFullYear()}`;
+            if (period === 'month') return `${modeLabel} · Mes: ${months[anchorDate.getMonth()]} ${anchorDate.getFullYear()}`;
+            if (period === 'year') return `${modeLabel} · Año: ${anchorDate.getFullYear()}`;
             return 'Periodo: Todo';
         }
 
-        function loadExpenses() {
+        function loadJsonStorage(key, fallback) {
             try {
-                const raw = localStorage.getItem(EXPENSES_KEY);
-                const arr = raw ? JSON.parse(raw) : [];
-                return Array.isArray(arr) ? arr : [];
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
             } catch (_) {
-                return [];
+                return fallback;
             }
         }
 
-        function saveExpenses(arr) {
-            localStorage.setItem(EXPENSES_KEY, JSON.stringify(arr));
-        }
-
-        function extractBookingDate(cardEl) {
-            const text = cardEl.innerText || '';
-            const isoMatch = text.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
-            if (isoMatch) return isoMatch[1];
-
-            const slashMatch = text.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d{2})\b/);
-            if (slashMatch) {
-                const d = slashMatch[1].padStart(2, '0');
-                const m = slashMatch[2].padStart(2, '0');
-                return `${slashMatch[3]}-${m}-${d}`;
-            }
-            return '';
-        }
-
-        function extractBookingAmounts(cardEl) {
-            const text = cardEl.innerText || '';
-            const priceMatch = text.match(/(?:Sesión|Precio)[^0-9]*([0-9]+(?:[.,][0-9]{1,2})?)/i);
-            const transportMatch = text.match(/(?:Pasaje|Movilidad)[^0-9]*([0-9]+(?:[.,][0-9]{1,2})?)/i);
-
-            const sessionAmount = priceMatch ? parseFloat(priceMatch[1].replace(',', '.')) || 0 : 0;
-            const transportAmount = transportMatch ? parseFloat(transportMatch[1].replace(',', '.')) || 0 : 0;
-            return { sessionAmount, transportAmount };
+        function saveJsonStorage(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
         }
 
         function formatMoney(num) {
             return `S/ ${(Number(num) || 0).toFixed(2)}`;
         }
+
+        // Extrae los datos originales de una tarjeta generada por admin.js
+        function parseOriginalCardData(cardEl, index) {
+            const nameEl = cardEl.querySelector('.booking-top h4');
+            const name = nameEl ? nameEl.textContent.trim() : `Cliente ${index + 1}`;
+            const text = cardEl.innerText || '';
+
+            const dniMatch = text.match(/DNI:\s*([^\n]+)/i);
+            const phoneMatch = text.match(/Número:\s*([^\n]+)/i);
+            const dateMatch = text.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+
+            // IMPORTANTE: Busca ÚNICAMENTE "Sesión: S/ 50.00" y "Pasaje: S/ 0.00" para no confundir teléfonos o DNI
+            const priceMatch = text.match(/Sesión:\s*S\/\s*([0-9]+(?:[.,][0-9]{1,2})?)/i);
+            const transportMatch = text.match(/Pasaje:\s*S\/\s*([0-9]+(?:[.,][0-9]{1,2})?)/i);
+
+            const metaLines = Array.from(cardEl.querySelectorAll('.booking-meta > div, .booking-meta > p, .booking-meta > span'))
+                .map(el => el.textContent.trim())
+                .filter(Boolean);
+
+            let type = 'Sesión Fotográfica';
+            let notes = '';
+            metaLines.forEach(line => {
+                if (/Sesión Fotográfica|Producción Filmmaker|15 Años|Retrato Editorial/i.test(line)) {
+                    type = line.replace(/^[^A-Za-z0-9]+/, '').trim();
+                } else if (!/DNI:|Número:|20\d{2}-\d{2}-\d{2}/i.test(line)) {
+                    notes = line.replace(/^[^A-Za-z0-9]+/, '').trim();
+                }
+            });
+
+            const programmedDate = dateMatch ? dateMatch[1] : toLocalDateStr();
+            const cardKey = `${name.toLowerCase()}_${programmedDate}_${index}`;
+
+            return {
+                cardKey,
+                name,
+                dni: dniMatch ? dniMatch[1].trim() : '',
+                phone: phoneMatch ? phoneMatch[1].trim() : '',
+                type,
+                programmedDate,
+                bookedDate: toLocalDateStr(), // Si es antigua y no tenía fecha de registro, toma hoy por defecto (editable)
+                notes,
+                price: priceMatch ? parseFloat(priceMatch[1].replace(',', '.')) || 0 : 0,
+                transport: transportMatch ? parseFloat(transportMatch[1].replace(',', '.')) || 0 : 0
+            };
+        }
+
+        function enhanceAndSyncCards() {
+            const bookingsContainer = document.getElementById('adminBookingsList');
+            if (!bookingsContainer) return [];
+
+            const cards = Array.from(bookingsContainer.querySelectorAll('.booking-card'));
+            const overrides = loadJsonStorage(BOOKING_OVERRIDES_KEY, {});
+            const parsedList = [];
+
+            cards.forEach((card, index) => {
+                if (!card.dataset.baseParsed) {
+                    const base = parseOriginalCardData(card, index);
+                    card.dataset.baseParsed = JSON.stringify(base);
+                }
+
+                const baseData = JSON.parse(card.dataset.baseParsed);
+                const savedOverride = overrides[baseData.cardKey] || {};
+                const finalData = { ...baseData, ...savedOverride };
+                parsedList.push({ card, data: finalData });
+
+                // Actualizar visualmente los datos editados en la tarjeta
+                const h4 = card.querySelector('.booking-top h4');
+                if (h4) h4.textContent = finalData.name;
+
+                const metaEl = card.querySelector('.booking-meta');
+                if (metaEl) {
+                    metaEl.innerHTML = `
+                        <div><i class="fas fa-id-card"></i> DNI: ${finalData.dni || '000000'}</div>
+                        <div><i class="fas fa-phone"></i> Número: ${finalData.phone || '-'}</div>
+                        <div><i class="fas fa-camera"></i> ${finalData.type}</div>
+                        <div><i class="fas fa-sticky-note"></i> ${finalData.notes || 'Sin notas'}</div>
+                        <div class="dual-dates-box">
+                            <span><i class="fas fa-clock"></i> Agendada el: <strong>${finalData.bookedDate}</strong></span>
+                            <span class="programmed-tag"><i class="fas fa-calendar-day"></i> Programada para: <strong>${finalData.programmedDate}</strong></span>
+                        </div>
+                    `;
+                }
+
+                const moneyPill = card.querySelector('.booking-money-pill');
+                const rowTotal = (Number(finalData.price) || 0) + (Number(finalData.transport) || 0);
+                if (moneyPill) {
+                    moneyPill.innerHTML = `
+                        <span>Sesión: <strong>${formatMoney(finalData.price)}</strong></span>
+                        <span>Pasaje: <strong>${formatMoney(finalData.transport)}</strong></span>
+                        <span style="width:100%; color:#ff5c7c; font-weight:700;">Total: ${formatMoney(rowTotal)}</span>
+                    `;
+                }
+
+                // Agregar botón Editar sin quitar WhatsApp ni Eliminar
+                const actionsBox = card.querySelector('.booking-card-actions') || card.lastElementChild;
+                if (actionsBox && !actionsBox.querySelector('.btn-edit-booking')) {
+                    actionsBox.classList.add('booking-card-actions');
+                    const editBtn = document.createElement('button');
+                    editBtn.type = 'button';
+                    editBtn.className = 'btn-edit-booking';
+                    editBtn.title = 'Editar sesión';
+                    editBtn.innerHTML = '<i class="fas fa-edit"></i> Editar';
+                    editBtn.addEventListener('click', () => openEditModal(finalData));
+                    actionsBox.insertBefore(editBtn, actionsBox.lastElementChild);
+                }
+            });
+
+            return parsedList;
+        }
+
+        function openEditModal(data) {
+            document.getElementById('editCardKey').value = data.cardKey;
+            document.getElementById('editBookingName').value = data.name;
+            document.getElementById('editBookingDni').value = data.dni;
+            document.getElementById('editBookingPhone').value = data.phone;
+            document.getElementById('editBookingPrice').value = data.price;
+            document.getElementById('editBookingTransport').value = data.transport;
+            document.getElementById('editBookingCreatedDate').value = data.bookedDate;
+            document.getElementById('editBookingDate').value = data.programmedDate;
+            document.getElementById('editBookingType').value = data.type;
+            document.getElementById('editBookingNotes').value = data.notes;
+            editModal.classList.add('open');
+        }
+
+        function closeEditModal() {
+            editModal.classList.remove('open');
+        }
+
+        document.getElementById('closeEditModalBtn').addEventListener('click', closeEditModal);
+        document.getElementById('cancelEditModalBtn').addEventListener('click', closeEditModal);
+
+        editForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const key = document.getElementById('editCardKey').value;
+            if (!key) return;
+
+            const overrides = loadJsonStorage(BOOKING_OVERRIDES_KEY, {});
+            overrides[key] = {
+                name: document.getElementById('editBookingName').value.trim(),
+                dni: document.getElementById('editBookingDni').value.trim(),
+                phone: document.getElementById('editBookingPhone').value.trim(),
+                price: parseFloat(document.getElementById('editBookingPrice').value) || 0,
+                transport: parseFloat(document.getElementById('editBookingTransport').value) || 0,
+                bookedDate: document.getElementById('editBookingCreatedDate').value,
+                programmedDate: document.getElementById('editBookingDate').value,
+                type: document.getElementById('editBookingType').value,
+                notes: document.getElementById('editBookingNotes').value.trim()
+            };
+            saveJsonStorage(BOOKING_OVERRIDES_KEY, overrides);
+            closeEditModal();
+            refreshDashboard();
+        });
 
         function renderCharts(incomeTotal, expenseTotal, filteredExpenses) {
             const barCtx = document.getElementById('incomeExpenseChart');
@@ -1147,9 +1395,7 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false }
-                    },
+                    plugins: { legend: { display: false } },
                     scales: {
                         x: { ticks: { color: '#d4d4d4' }, grid: { color: 'rgba(255,255,255,0.06)' } },
                         y: { ticks: { color: '#d4d4d4' }, grid: { color: 'rgba(255,255,255,0.08)' } }
@@ -1193,81 +1439,102 @@
         }
 
         function refreshDashboard() {
-            const anchorDate = parseDateSafe(periodAnchorInput.value) || new Date();
-            periodLabelBadge.textContent = getPeriodTitle(currentPeriod, anchorDate);
+            if (isRefreshing) return;
+            isRefreshing = true;
 
-            // 1. Filtrar tarjetas de sesiones agendadas sin alterar su contenido original
-            const bookingsContainer = document.getElementById('adminBookingsList');
-            const cards = Array.from(bookingsContainer.querySelectorAll('.booking-card'));
+            try {
+                const anchorDate = parseDateSafe(periodAnchorInput.value) || new Date();
+                const dateField = periodDateFieldSelect.value;
+                periodLabelBadge.textContent = getPeriodTitle(currentPeriod, anchorDate, dateField);
 
-            let visibleCount = 0;
-            let totalSessions = 0;
-            let totalTransport = 0;
+                const items = enhanceAndSyncCards();
 
-            cards.forEach(card => {
-                const bookingDate = extractBookingDate(card);
-                const matches = isInSelectedPeriod(bookingDate, currentPeriod, anchorDate);
-                card.style.display = matches ? '' : 'none';
+                let visibleCount = 0;
+                let totalSessions = 0;
+                let totalTransport = 0;
 
-                if (matches) {
-                    visibleCount++;
-                    const { sessionAmount, transportAmount } = extractBookingAmounts(card);
-                    totalSessions += sessionAmount;
-                    totalTransport += transportAmount;
-                }
-            });
+                items.forEach(({ card, data }) => {
+                    const targetDate = dateField === 'booked' ? data.bookedDate : data.programmedDate;
+                    const matches = isInSelectedPeriod(targetDate, currentPeriod, anchorDate);
+                    card.style.display = matches ? '' : 'none';
 
-            const totalGeneral = totalSessions + totalTransport;
-            const countEl = document.getElementById('bookingsCount');
-            const sessEl = document.getElementById('totalSessionsAmount');
-            const transEl = document.getElementById('totalTransportAmount');
-            const genEl = document.getElementById('totalOverallAmount');
+                    if (matches) {
+                        visibleCount++;
+                        totalSessions += Number(data.price) || 0;
+                        totalTransport += Number(data.transport) || 0;
+                    }
+                });
 
-            if (countEl && cards.length > 0) countEl.textContent = String(visibleCount);
-            if (sessEl) sessEl.textContent = formatMoney(totalSessions);
-            if (transEl) transEl.textContent = formatMoney(totalTransport);
-            if (genEl) genEl.textContent = formatMoney(totalGeneral);
+                const totalGeneral = totalSessions + totalTransport;
+                const countEl = document.getElementById('bookingsCount');
+                const sessEl = document.getElementById('totalSessionsAmount');
+                const transEl = document.getElementById('totalTransportAmount');
+                const genEl = document.getElementById('totalOverallAmount');
 
-            // 2. Filtrar gastos y actualizar finanzas + gráficos
-            const allExpenses = loadExpenses();
-            const filteredExpenses = allExpenses.filter(exp => isInSelectedPeriod(exp.date, currentPeriod, anchorDate));
-            const totalExpenses = filteredExpenses.reduce((acc, item) => acc + (parseFloat(item.amount) || 0), 0);
-            const netBalance = totalGeneral - totalExpenses;
+                if (countEl && items.length > 0) countEl.textContent = String(visibleCount);
+                if (sessEl) sessEl.textContent = formatMoney(totalSessions);
+                if (transEl) transEl.textContent = formatMoney(totalTransport);
+                if (genEl) genEl.textContent = formatMoney(totalGeneral);
 
-            document.getElementById('financeIncomeTotal').textContent = formatMoney(totalGeneral);
-            document.getElementById('financeExpenseTotal').textContent = formatMoney(totalExpenses);
-            document.getElementById('financeBalanceTotal').textContent = formatMoney(netBalance);
+                // Filtrar gastos y actualizar gráficos
+                const allExpenses = loadJsonStorage(EXPENSES_KEY, []);
+                const filteredExpenses = allExpenses.filter(exp => isInSelectedPeriod(exp.date, currentPeriod, anchorDate));
+                const totalExpenses = filteredExpenses.reduce((acc, item) => acc + (parseFloat(item.amount) || 0), 0);
+                const netBalance = totalGeneral - totalExpenses;
 
-            if (!filteredExpenses.length) {
-                expensesTableBody.innerHTML = `
-                    <tr>
-                        <td colspan="5" style="color: var(--secondary); text-align:center; padding: 1rem;">
-                            No hay gastos registrados en este periodo.
-                        </td>
-                    </tr>`;
-            } else {
-                expensesTableBody.innerHTML = filteredExpenses
-                    .slice()
-                    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-                    .map(exp => `
+                document.getElementById('financeIncomeTotal').textContent = formatMoney(totalGeneral);
+                document.getElementById('financeExpenseTotal').textContent = formatMoney(totalExpenses);
+                document.getElementById('financeBalanceTotal').textContent = formatMoney(netBalance);
+
+                if (!filteredExpenses.length) {
+                    expensesTableBody.innerHTML = `
                         <tr>
-                            <td>${exp.date || '-'}</td>
-                            <td>${exp.concept}</td>
-                            <td>${exp.category}</td>
-                            <td style="color:#fbbf24; font-weight:600;">${formatMoney(exp.amount)}</td>
-                            <td style="text-align:right;">
-                                <button type="button" class="btn-mini-del" data-exp-id="${exp.id}" title="Eliminar gasto">
-                                    <i class="fas fa-trash"></i>
-                                </button>
+                            <td colspan="5" style="color: var(--secondary); text-align:center; padding: 1rem;">
+                                No hay gastos registrados en este periodo.
                             </td>
-                        </tr>
-                    `).join('');
-            }
+                        </tr>`;
+                } else {
+                    expensesTableBody.innerHTML = filteredExpenses
+                        .slice()
+                        .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+                        .map(exp => `
+                            <tr>
+                                <td>${exp.date || '-'}</td>
+                                <td>${exp.concept}</td>
+                                <td>${exp.category}</td>
+                                <td style="color:#fbbf24; font-weight:600;">${formatMoney(exp.amount)}</td>
+                                <td style="text-align:right;">
+                                    <button type="button" class="btn-mini-del" data-exp-id="${exp.id}" title="Eliminar gasto">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('');
+                }
 
-            renderCharts(totalGeneral, totalExpenses, filteredExpenses);
+                renderCharts(totalGeneral, totalExpenses, filteredExpenses);
+            } finally {
+                isRefreshing = false;
+            }
         }
 
-        // Eventos de botones Día / Semana / Mes / Año / Todo
+        // Capturar la fecha de registro cuando agendas una nueva sesión desde el formulario izquierdo
+        const bookingForm = document.getElementById('bookingForm');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', () => {
+                const name = document.getElementById('bookingName').value.trim();
+                const programmedDate = document.getElementById('bookingDate').value;
+                const bookedDate = bookingCreatedDateInput.value || toLocalDateStr();
+                if (name && programmedDate) {
+                    const overrides = loadJsonStorage(BOOKING_OVERRIDES_KEY, {});
+                    // Guarda la fecha en que se agendó asociada al cliente y fecha programada
+                    const tempKey = `${name.toLowerCase()}_${programmedDate}_0`;
+                    overrides[tempKey] = { ...(overrides[tempKey] || {}), bookedDate };
+                    saveJsonStorage(BOOKING_OVERRIDES_KEY, overrides);
+                }
+            }, true);
+        }
+
         document.querySelectorAll('.period-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
@@ -1278,8 +1545,8 @@
         });
 
         periodAnchorInput.addEventListener('change', refreshDashboard);
+        periodDateFieldSelect.addEventListener('change', refreshDashboard);
 
-        // Registrar nuevo gasto
         expenseForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const concept = document.getElementById('expenseConcept').value.trim();
@@ -1289,7 +1556,7 @@
 
             if (!concept || Number.isNaN(amount) || amount <= 0 || !date) return;
 
-            const expenses = loadExpenses();
+            const expenses = loadJsonStorage(EXPENSES_KEY, []);
             expenses.push({
                 id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 concept,
@@ -1297,36 +1564,35 @@
                 date,
                 category
             });
-            saveExpenses(expenses);
+            saveJsonStorage(EXPENSES_KEY, expenses);
             expenseForm.reset();
             expenseDateInput.value = toLocalDateStr();
             refreshDashboard();
         });
 
-        // Eliminar gasto
         expensesTableBody.addEventListener('click', (e) => {
             const delBtn = e.target.closest('.btn-mini-del');
             if (!delBtn) return;
             const id = delBtn.dataset.expId;
-            const updated = loadExpenses().filter(item => item.id !== id);
-            saveExpenses(updated);
+            const updated = loadJsonStorage(EXPENSES_KEY, []).filter(item => item.id !== id);
+            saveJsonStorage(EXPENSES_KEY, updated);
             refreshDashboard();
         });
 
-        // Inicialización y observación cuando admin.js cargue las sesiones desde GitHub
         document.addEventListener('DOMContentLoaded', () => {
             const today = toLocalDateStr();
             if (!periodAnchorInput.value) periodAnchorInput.value = today;
             if (!expenseDateInput.value) expenseDateInput.value = today;
+            if (bookingCreatedDateInput && !bookingCreatedDateInput.value) bookingCreatedDateInput.value = today;
 
             refreshDashboard();
 
             const bookingsContainer = document.getElementById('adminBookingsList');
             if (bookingsContainer) {
                 const observer = new MutationObserver(() => {
-                    refreshDashboard();
+                    if (!isRefreshing) refreshDashboard();
                 });
-                observer.observe(bookingsContainer, { childList: true, subtree: true });
+                observer.observe(bookingsContainer, { childList: true });
             }
         });
     })();
