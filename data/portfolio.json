@@ -165,6 +165,26 @@
   ],
   "items": [
     {
+      "id": "1797048366566",
+      "title": "Cinematic",
+      "category": "fotos",
+      "projectType": "Sesión Fotográfica",
+      "client": "Chico semaforo",
+      "year": "2026",
+      "description": "Plaza de armas CAJAMARCA",
+      "type": "image",
+      "src": "assets/uploads/1797048345163_DSC04766-Editar.jpg",
+      "gallery": [
+        "assets/uploads/1797048350068_DSC04776-Editar.jpg",
+        "assets/uploads/1797048353674_DSC04783-Editar.jpg",
+        "assets/uploads/1797048356769_DSC04793-Editar.jpg",
+        "assets/uploads/1797048359894_DSC04805-Editar.jpg",
+        "assets/uploads/1797048363412_DSC04827-Editar.jpg"
+      ],
+      "tags": [],
+      "featured": false
+    },
+    {
       "id": "1797048158414",
       "title": "Casual Ig",
       "category": "retratos",
