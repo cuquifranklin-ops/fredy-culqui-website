@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1797035245543",
+      "name": "Edgar Martos Pesantes",
+      "dni": "70408028",
+      "phone": "971642533",
+      "price": 400,
+      "transport": 0,
+      "date": "2027-01-30",
+      "type": "Producción Filmmaker / Video",
+      "notes": "Catedral de Cajamarca",
+      "status": "Agendada"
+    },
+    {
       "id": "1797020641989",
       "name": "Lili Mantilla",
       "dni": "000000",
