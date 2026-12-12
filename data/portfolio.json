@@ -165,6 +165,22 @@
   ],
   "items": [
     {
+      "id": "1797048477000",
+      "title": "B/N",
+      "category": "retratos",
+      "projectType": "Sesión Fotográfica",
+      "client": "Flor",
+      "year": "2026",
+      "description": "B/N",
+      "type": "image",
+      "src": "assets/uploads/1797048469630_IMG_1890.JPG.jpeg",
+      "gallery": [
+        "assets/uploads/1797048473968_IMG_1902.JPG.jpeg"
+      ],
+      "tags": [],
+      "featured": false
+    },
+    {
       "id": "1797048366566",
       "title": "Cinematic",
       "category": "fotos",
