@@ -165,6 +165,24 @@
   ],
   "items": [
     {
+      "id": "1797048158414",
+      "title": "Casual Ig",
+      "category": "retratos",
+      "projectType": "Sesión Fotográfica",
+      "client": "Zhao Chavez",
+      "year": "2026",
+      "description": "Iglesia Belen",
+      "type": "image",
+      "src": "assets/uploads/1797048143086_DSC07376-Editar.jpg",
+      "gallery": [
+        "assets/uploads/1797048148308_DSC07380.jpg",
+        "assets/uploads/1797048151339_DSC07395.jpg",
+        "assets/uploads/1797048154417_DSC07402-Editar.jpg"
+      ],
+      "tags": [],
+      "featured": false
+    },
+    {
       "id": "1797047642245",
       "title": "19 Años",
       "category": "18-anos",
