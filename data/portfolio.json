@@ -165,6 +165,29 @@
   ],
   "items": [
     {
+      "id": "1797047642245",
+      "title": "19 Años",
+      "category": "18-anos",
+      "projectType": "Sesión Fotográfica",
+      "client": "Tatiana",
+      "year": "2026",
+      "description": "Santa Apolonia",
+      "type": "image",
+      "src": "assets/uploads/1797047604777_DSC07038.jpg",
+      "gallery": [
+        "assets/uploads/1797047609567_DSC07051-2.jpg",
+        "assets/uploads/1797047613218_DSC07088-Editar.jpg",
+        "assets/uploads/1797047617629_DSC07096-Editar.jpg",
+        "assets/uploads/1797047621488_DSC07207-Editar.jpg",
+        "assets/uploads/1797047626960_DSC07234-Editar.jpg",
+        "assets/uploads/1797047631504_DSC07489-Editar.jpg",
+        "assets/uploads/1797047635859_DSC07549.jpg",
+        "assets/uploads/1797047639172_DSC07649-Editar.jpg"
+      ],
+      "tags": [],
+      "featured": false
+    },
+    {
       "id": "1795915235440",
       "title": "15 años de Tatiana",
       "category": "15-anos",
