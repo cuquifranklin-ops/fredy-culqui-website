@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1797127423502",
+      "name": "Rosemery Vásquez Heras",
+      "dni": "26723328",
+      "phone": "976 973 323",
+      "price": 200,
+      "transport": 0,
+      "date": "2026-12-19",
+      "type": "Sesión Fotográfica",
+      "notes": "Santa Apolonia Local",
+      "status": "Agendada"
+    },
+    {
       "id": "1797035245543",
       "name": "Edgar Martos Pesantes",
       "dni": "70408028",
