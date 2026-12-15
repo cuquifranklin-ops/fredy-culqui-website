@@ -89,6 +89,28 @@
             border-color: var(--accent);
         }
 
+        .input-with-btn {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .btn-calc-30 {
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            border-radius: 6px;
+            padding: 0 0.65rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-calc-30:hover {
+            background: #10b981;
+            color: #050505;
+        }
+
         .checkbox-row {
             display: flex;
             align-items: center;
@@ -347,8 +369,14 @@
             border: 1px solid var(--border-color);
         }
 
-        /* ===== RESUMEN DE INGRESOS Y FINANZAS ===== */
-        .income-summary-grid,
+        /* ===== RESUMEN DE INGRESOS, ADELANTOS Y FINANZAS ===== */
+        .income-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+        }
+
         .finance-summary-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -360,7 +388,7 @@
             background: #0a0a0a;
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 0.9rem 1rem;
+            padding: 0.85rem 0.9rem;
         }
 
         .income-box.total-highlight {
@@ -373,14 +401,14 @@
 
         .income-box span {
             display: block;
-            font-size: 0.76rem;
+            font-size: 0.72rem;
             color: var(--secondary);
             margin-bottom: 0.25rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
 
-        .income-box strong { font-size: 1.22rem; color: #ffffff; }
+        .income-box strong { font-size: 1.12rem; color: #ffffff; }
         .income-box.total-highlight strong { color: #ff5c7c; }
         .income-box.positive-box strong { color: #34d399; }
         .income-box.expense-box strong { color: #fbbf24; }
@@ -471,6 +499,10 @@
             gap: 0.75rem;
         }
 
+        .booking-card.paid-complete {
+            border-left-color: #10b981;
+        }
+
         .booking-top {
             display: flex;
             justify-content: space-between;
@@ -481,7 +513,7 @@
         .booking-top h4 { font-size: 1rem; color: #ffffff; margin-bottom: 0.2rem; }
 
         .booking-status {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 700;
             text-transform: uppercase;
             padding: 0.22rem 0.55rem;
@@ -490,6 +522,12 @@
             color: #ff6b8b;
             border: 1px solid rgba(225, 29, 72, 0.45);
             white-space: nowrap;
+        }
+
+        .booking-status.status-paid {
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.45);
         }
 
         .booking-meta {
@@ -524,16 +562,25 @@
 
         .booking-money-pill {
             margin-top: 0.45rem;
-            padding: 0.5rem 0.65rem;
+            padding: 0.55rem 0.65rem;
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--border-color);
             border-radius: 6px;
             font-size: 0.8rem;
             display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.35rem;
+            flex-direction: column;
+            gap: 0.3rem;
         }
+
+        .money-row-split {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .paid-highlight { color: #34d399; font-weight: 700; }
+        .pending-highlight { color: #fbbf24; font-weight: 700; }
 
         .booking-card-actions {
             display: flex;
@@ -692,11 +739,11 @@
                 <div class="category-chips" id="categoryChipsList"></div>
             </div>
 
-            <!-- 3. AGENDAR SESIÓN -->
+            <!-- 3. AGENDAR SESIÓN CON ADELANTO Y SALDO -->
             <div class="panel-card">
                 <h2><i class="fas fa-calendar-plus"></i> Agendar Sesión</h2>
                 <p style="color: var(--secondary); font-size: 0.84rem; margin-bottom: 1rem;">
-                    Registra los datos del cliente, la fecha en que se agenda, la fecha programada, precio y pasaje.
+                    Registra el precio total, el adelanto (ej. 30%) que pagó al agendar y el saldo restante para el día del evento.
                 </p>
                 <form id="bookingForm">
                     <div class="form-group">
@@ -723,6 +770,21 @@
                         <div class="form-group">
                             <label>Pasaje (S/.)</label>
                             <input type="number" id="bookingTransport" min="0" step="0.01" value="0" placeholder="Ej: 15.00">
+                        </div>
+                    </div>
+
+                    <!-- ADELANTO PAGADO Y SALDO RESTANTE -->
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Adelanto / Pagado hoy (S/.) *</label>
+                            <div class="input-with-btn">
+                                <input type="number" id="bookingDeposit" required min="0" step="0.01" value="0" placeholder="Ej: 45.00">
+                                <button type="button" id="calc30NewBtn" class="btn-calc-30" title="Calcular 30% del total">30%</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Falta Pagar / Saldo (S/.)</label>
+                            <input type="number" id="bookingRemaining" min="0" step="0.01" value="0" placeholder="Ej: 105.00">
                         </div>
                     </div>
 
@@ -927,16 +989,20 @@
 
                 <div class="income-summary-grid">
                     <div class="income-box">
-                        <span>Total Sesiones</span>
-                        <strong id="totalSessionsAmount">S/ 0.00</strong>
+                        <span>Total Contratado</span>
+                        <strong id="totalOverallAmount">S/ 0.00</strong>
+                    </div>
+                    <div class="income-box positive-box">
+                        <span>Ya Cobrado (Adelantos)</span>
+                        <strong id="totalPaidAmount">S/ 0.00</strong>
+                    </div>
+                    <div class="income-box expense-box">
+                        <span>Falta Cobrar (Saldo)</span>
+                        <strong id="totalPendingAmount">S/ 0.00</strong>
                     </div>
                     <div class="income-box">
-                        <span>Total Pasaje</span>
+                        <span>Total Pasajes</span>
                         <strong id="totalTransportAmount">S/ 0.00</strong>
-                    </div>
-                    <div class="income-box total-highlight">
-                        <span>Total General</span>
-                        <strong id="totalOverallAmount">S/ 0.00</strong>
                     </div>
                 </div>
 
@@ -948,12 +1014,12 @@
             <!-- CONTROL DE DINERO + GRÁFICOS DE INGRESOS Y GASTOS -->
             <div class="panel-card">
                 <div class="list-toolbar">
-                    <h2 style="margin: 0;"><i class="fas fa-chart-line"></i> Control de Dinero y Gráficos</h2>
+                    <h2 style="margin: 0;"><i class="fas fa-chart-line"></i> Control de Dinero en Caja y Gráficos</h2>
                 </div>
 
                 <div class="finance-summary-grid">
                     <div class="income-box positive-box">
-                        <span>Ingresos (Sesión + Pasaje)</span>
+                        <span>Dinero Cobrado Real</span>
                         <strong id="financeIncomeTotal">S/ 0.00</strong>
                     </div>
                     <div class="income-box expense-box">
@@ -961,14 +1027,14 @@
                         <strong id="financeExpenseTotal">S/ 0.00</strong>
                     </div>
                     <div class="income-box total-highlight">
-                        <span>Balance Neto</span>
+                        <span>Balance Neto en Caja</span>
                         <strong id="financeBalanceTotal">S/ 0.00</strong>
                     </div>
                 </div>
 
                 <div class="charts-grid">
                     <div class="chart-card">
-                        <h3><i class="fas fa-chart-bar"></i> Ingresos vs. Gastos</h3>
+                        <h3><i class="fas fa-chart-bar"></i> Cobrado vs. Por Cobrar vs. Gastos</h3>
                         <div class="chart-canvas-wrap">
                             <canvas id="incomeExpenseChart"></canvas>
                         </div>
@@ -1026,11 +1092,11 @@
         </div>
     </main>
 
-    <!-- MODAL PARA EDITAR SESIÓN -->
+    <!-- MODAL PARA EDITAR SESIÓN Y COMPLETAR PAGO -->
     <div class="modal-backdrop" id="editBookingModal">
         <div class="modal-box">
             <div class="modal-header">
-                <h3><i class="fas fa-edit" style="color: var(--accent);"></i> Editar Sesión Agendada</h3>
+                <h3><i class="fas fa-edit" style="color: var(--accent);"></i> Editar Sesión y Pagos</h3>
                 <button type="button" class="modal-close" id="closeEditModalBtn"><i class="fas fa-times"></i></button>
             </div>
             <form id="editBookingForm">
@@ -1060,6 +1126,20 @@
                     <div class="form-group">
                         <label>Pasaje (S/.)</label>
                         <input type="number" id="editBookingTransport" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Ya Pagado / Adelanto (S/.) *</label>
+                        <div class="input-with-btn">
+                            <input type="number" id="editBookingDeposit" required min="0" step="0.01">
+                            <button type="button" id="markFullPaidBtn" class="btn-calc-30" title="Marcar 100% pagado">100%</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Falta Pagar / Saldo (S/.)</label>
+                        <input type="number" id="editBookingRemaining" min="0" step="0.01">
                     </div>
                 </div>
 
@@ -1122,6 +1202,51 @@
 
         const editModal = document.getElementById('editBookingModal');
         const editForm = document.getElementById('editBookingForm');
+
+        // Inputs de nuevo agendamiento para cálculo automático de adelanto/saldo
+        const newPriceInput = document.getElementById('bookingPrice');
+        const newTransportInput = document.getElementById('bookingTransport');
+        const newDepositInput = document.getElementById('bookingDeposit');
+        const newRemainingInput = document.getElementById('bookingRemaining');
+
+        // Inputs de edición para cálculo automático de adelanto/saldo
+        const editPriceInput = document.getElementById('editBookingPrice');
+        const editTransportInput = document.getElementById('editBookingTransport');
+        const editDepositInput = document.getElementById('editBookingDeposit');
+        const editRemainingInput = document.getElementById('editBookingRemaining');
+
+        function recalcNewRemaining() {
+            const total = (parseFloat(newPriceInput.value) || 0) + (parseFloat(newTransportInput.value) || 0);
+            const paid = parseFloat(newDepositInput.value) || 0;
+            newRemainingInput.value = Math.max(0, total - paid).toFixed(2);
+        }
+
+        function recalcEditRemaining() {
+            const total = (parseFloat(editPriceInput.value) || 0) + (parseFloat(editTransportInput.value) || 0);
+            const paid = parseFloat(editDepositInput.value) || 0;
+            editRemainingInput.value = Math.max(0, total - paid).toFixed(2);
+        }
+
+        newPriceInput.addEventListener('input', recalcNewRemaining);
+        newTransportInput.addEventListener('input', recalcNewRemaining);
+        newDepositInput.addEventListener('input', recalcNewRemaining);
+
+        document.getElementById('calc30NewBtn').addEventListener('click', () => {
+            const total = (parseFloat(newPriceInput.value) || 0) + (parseFloat(newTransportInput.value) || 0);
+            const thirty = total * 0.30;
+            newDepositInput.value = thirty.toFixed(2);
+            recalcNewRemaining();
+        });
+
+        editPriceInput.addEventListener('input', recalcEditRemaining);
+        editTransportInput.addEventListener('input', recalcEditRemaining);
+        editDepositInput.addEventListener('input', recalcEditRemaining);
+
+        document.getElementById('markFullPaidBtn').addEventListener('click', () => {
+            const total = (parseFloat(editPriceInput.value) || 0) + (parseFloat(editTransportInput.value) || 0);
+            editDepositInput.value = total.toFixed(2);
+            editRemainingInput.value = '0.00';
+        });
 
         function toLocalDateStr(dateObj = new Date()) {
             const y = dateObj.getFullYear();
@@ -1211,7 +1336,6 @@
             return `S/ ${(Number(num) || 0).toFixed(2)}`;
         }
 
-        // Extrae los datos originales de una tarjeta generada por admin.js
         function parseOriginalCardData(cardEl, index) {
             const nameEl = cardEl.querySelector('.booking-top h4');
             const name = nameEl ? nameEl.textContent.trim() : `Cliente ${index + 1}`;
@@ -1221,7 +1345,6 @@
             const phoneMatch = text.match(/Número:\s*([^\n]+)/i);
             const dateMatch = text.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
 
-            // IMPORTANTE: Busca ÚNICAMENTE "Sesión: S/ 50.00" y "Pasaje: S/ 0.00" para no confundir teléfonos o DNI
             const priceMatch = text.match(/Sesión:\s*S\/\s*([0-9]+(?:[.,][0-9]{1,2})?)/i);
             const transportMatch = text.match(/Pasaje:\s*S\/\s*([0-9]+(?:[.,][0-9]{1,2})?)/i);
 
@@ -1240,7 +1363,12 @@
             });
 
             const programmedDate = dateMatch ? dateMatch[1] : toLocalDateStr();
-            const cardKey = `${name.toLowerCase()}_${programmedDate}_${index}`;
+            const price = priceMatch ? parseFloat(priceMatch[1].replace(',', '.')) || 0 : 0;
+            const transport = transportMatch ? parseFloat(transportMatch[1].replace(',', '.')) || 0 : 0;
+            const total = price + transport;
+
+            // Clave estable por nombre + fecha programada (para que no cambie si se reordena la lista)
+            const cardKey = `${name.toLowerCase()}_${programmedDate}`;
 
             return {
                 cardKey,
@@ -1249,10 +1377,12 @@
                 phone: phoneMatch ? phoneMatch[1].trim() : '',
                 type,
                 programmedDate,
-                bookedDate: toLocalDateStr(), // Si es antigua y no tenía fecha de registro, toma hoy por defecto (editable)
+                bookedDate: toLocalDateStr(),
                 notes,
-                price: priceMatch ? parseFloat(priceMatch[1].replace(',', '.')) || 0 : 0,
-                transport: transportMatch ? parseFloat(transportMatch[1].replace(',', '.')) || 0 : 0
+                price,
+                transport,
+                deposit: Number((total * 0.30).toFixed(2)), // Por defecto asume 30% en registros antiguos, editable 100% manualmente
+                remaining: Number((total * 0.70).toFixed(2))
             };
         }
 
@@ -1275,9 +1405,23 @@
                 const finalData = { ...baseData, ...savedOverride };
                 parsedList.push({ card, data: finalData });
 
-                // Actualizar visualmente los datos editados en la tarjeta
+                const rowTotal = (Number(finalData.price) || 0) + (Number(finalData.transport) || 0);
+                const paidAmount = Number(finalData.deposit) || 0;
+                const remainingAmount = finalData.remaining !== undefined
+                    ? Number(finalData.remaining)
+                    : Math.max(0, rowTotal - paidAmount);
+                const isFullyPaid = remainingAmount <= 0.01 && rowTotal > 0;
+
+                card.classList.toggle('paid-complete', isFullyPaid);
+
                 const h4 = card.querySelector('.booking-top h4');
                 if (h4) h4.textContent = finalData.name;
+
+                const statusBadge = card.querySelector('.booking-status');
+                if (statusBadge) {
+                    statusBadge.textContent = isFullyPaid ? 'PAGADO 100%' : 'ADELANTO / PENDIENTE';
+                    statusBadge.classList.toggle('status-paid', isFullyPaid);
+                }
 
                 const metaEl = card.querySelector('.booking-meta');
                 if (metaEl) {
@@ -1294,24 +1438,32 @@
                 }
 
                 const moneyPill = card.querySelector('.booking-money-pill');
-                const rowTotal = (Number(finalData.price) || 0) + (Number(finalData.transport) || 0);
                 if (moneyPill) {
                     moneyPill.innerHTML = `
-                        <span>Sesión: <strong>${formatMoney(finalData.price)}</strong></span>
-                        <span>Pasaje: <strong>${formatMoney(finalData.transport)}</strong></span>
-                        <span style="width:100%; color:#ff5c7c; font-weight:700;">Total: ${formatMoney(rowTotal)}</span>
+                        <div class="money-row-split">
+                            <span>Sesión: <strong>${formatMoney(finalData.price)}</strong></span>
+                            <span>Pasaje: <strong>${formatMoney(finalData.transport)}</strong></span>
+                        </div>
+                        <div class="money-row-split">
+                            <span>Total: <strong>${formatMoney(rowTotal)}</strong></span>
+                            <span class="paid-highlight">Pagado: ${formatMoney(paidAmount)}</span>
+                        </div>
+                        <div class="money-row-split">
+                            <span class="${isFullyPaid ? 'paid-highlight' : 'pending-highlight'}">
+                                ${isFullyPaid ? 'Saldo cancelado: S/ 0.00' : 'Falta cobrar: ' + formatMoney(remainingAmount)}
+                            </span>
+                        </div>
                     `;
                 }
 
-                // Agregar botón Editar sin quitar WhatsApp ni Eliminar
                 const actionsBox = card.querySelector('.booking-card-actions') || card.lastElementChild;
                 if (actionsBox && !actionsBox.querySelector('.btn-edit-booking')) {
                     actionsBox.classList.add('booking-card-actions');
                     const editBtn = document.createElement('button');
                     editBtn.type = 'button';
                     editBtn.className = 'btn-edit-booking';
-                    editBtn.title = 'Editar sesión';
-                    editBtn.innerHTML = '<i class="fas fa-edit"></i> Editar';
+                    editBtn.title = 'Editar sesión y pagos';
+                    editBtn.innerHTML = '<i class="fas fa-edit"></i> Editar / Pago';
                     editBtn.addEventListener('click', () => openEditModal(finalData));
                     actionsBox.insertBefore(editBtn, actionsBox.lastElementChild);
                 }
@@ -1321,12 +1473,18 @@
         }
 
         function openEditModal(data) {
+            const total = (Number(data.price) || 0) + (Number(data.transport) || 0);
+            const paid = Number(data.deposit) || 0;
+            const rem = data.remaining !== undefined ? Number(data.remaining) : Math.max(0, total - paid);
+
             document.getElementById('editCardKey').value = data.cardKey;
             document.getElementById('editBookingName').value = data.name;
             document.getElementById('editBookingDni').value = data.dni;
             document.getElementById('editBookingPhone').value = data.phone;
             document.getElementById('editBookingPrice').value = data.price;
             document.getElementById('editBookingTransport').value = data.transport;
+            document.getElementById('editBookingDeposit').value = paid.toFixed(2);
+            document.getElementById('editBookingRemaining').value = rem.toFixed(2);
             document.getElementById('editBookingCreatedDate').value = data.bookedDate;
             document.getElementById('editBookingDate').value = data.programmedDate;
             document.getElementById('editBookingType').value = data.type;
@@ -1353,6 +1511,8 @@
                 phone: document.getElementById('editBookingPhone').value.trim(),
                 price: parseFloat(document.getElementById('editBookingPrice').value) || 0,
                 transport: parseFloat(document.getElementById('editBookingTransport').value) || 0,
+                deposit: parseFloat(document.getElementById('editBookingDeposit').value) || 0,
+                remaining: parseFloat(document.getElementById('editBookingRemaining').value) || 0,
                 bookedDate: document.getElementById('editBookingCreatedDate').value,
                 programmedDate: document.getElementById('editBookingDate').value,
                 type: document.getElementById('editBookingType').value,
@@ -1363,7 +1523,7 @@
             refreshDashboard();
         });
 
-        function renderCharts(incomeTotal, expenseTotal, filteredExpenses) {
+        function renderCharts(paidTotal, pendingTotal, expenseTotal, filteredExpenses) {
             const barCtx = document.getElementById('incomeExpenseChart');
             const pieCtx = document.getElementById('expenseCategoryChart');
             if (!barCtx || !pieCtx || typeof Chart === 'undefined') return;
@@ -1374,20 +1534,22 @@
             incomeExpenseChart = new Chart(barCtx, {
                 type: 'bar',
                 data: {
-                    labels: ['Ingresos', 'Gastos', 'Balance Neto'],
+                    labels: ['Ya Cobrado', 'Por Cobrar', 'Gastos', 'En Caja'],
                     datasets: [{
                         label: 'Monto (S/.)',
                         data: [
-                            Number(incomeTotal.toFixed(2)),
+                            Number(paidTotal.toFixed(2)),
+                            Number(pendingTotal.toFixed(2)),
                             Number(expenseTotal.toFixed(2)),
-                            Number((incomeTotal - expenseTotal).toFixed(2))
+                            Number((paidTotal - expenseTotal).toFixed(2))
                         ],
                         backgroundColor: [
-                            'rgba(16, 185, 129, 0.75)',
-                            'rgba(245, 158, 11, 0.75)',
-                            'rgba(225, 29, 72, 0.75)'
+                            'rgba(16, 185, 129, 0.78)',
+                            'rgba(59, 130, 246, 0.78)',
+                            'rgba(245, 158, 11, 0.78)',
+                            'rgba(225, 29, 72, 0.78)'
                         ],
-                        borderColor: ['#10b981', '#f59e0b', '#e11d48'],
+                        borderColor: ['#10b981', '#3b82f6', '#f59e0b', '#e11d48'],
                         borderWidth: 1,
                         borderRadius: 6
                     }]
@@ -1450,7 +1612,9 @@
                 const items = enhanceAndSyncCards();
 
                 let visibleCount = 0;
-                let totalSessions = 0;
+                let totalContracted = 0;
+                let totalPaid = 0;
+                let totalPending = 0;
                 let totalTransport = 0;
 
                 items.forEach(({ card, data }) => {
@@ -1460,29 +1624,36 @@
 
                     if (matches) {
                         visibleCount++;
-                        totalSessions += Number(data.price) || 0;
-                        totalTransport += Number(data.transport) || 0;
+                        const price = Number(data.price) || 0;
+                        const transport = Number(data.transport) || 0;
+                        const rowTotal = price + transport;
+                        const paid = Number(data.deposit) || 0;
+                        const pending = data.remaining !== undefined
+                            ? Number(data.remaining)
+                            : Math.max(0, rowTotal - paid);
+
+                        totalContracted += rowTotal;
+                        totalPaid += paid;
+                        totalPending += pending;
+                        totalTransport += transport;
                     }
                 });
 
-                const totalGeneral = totalSessions + totalTransport;
                 const countEl = document.getElementById('bookingsCount');
-                const sessEl = document.getElementById('totalSessionsAmount');
-                const transEl = document.getElementById('totalTransportAmount');
-                const genEl = document.getElementById('totalOverallAmount');
-
                 if (countEl && items.length > 0) countEl.textContent = String(visibleCount);
-                if (sessEl) sessEl.textContent = formatMoney(totalSessions);
-                if (transEl) transEl.textContent = formatMoney(totalTransport);
-                if (genEl) genEl.textContent = formatMoney(totalGeneral);
 
-                // Filtrar gastos y actualizar gráficos
+                document.getElementById('totalOverallAmount').textContent = formatMoney(totalContracted);
+                document.getElementById('totalPaidAmount').textContent = formatMoney(totalPaid);
+                document.getElementById('totalPendingAmount').textContent = formatMoney(totalPending);
+                document.getElementById('totalTransportAmount').textContent = formatMoney(totalTransport);
+
+                // Finanzas reales en caja (basadas en lo efectivamente cobrado menos gastos)
                 const allExpenses = loadJsonStorage(EXPENSES_KEY, []);
                 const filteredExpenses = allExpenses.filter(exp => isInSelectedPeriod(exp.date, currentPeriod, anchorDate));
                 const totalExpenses = filteredExpenses.reduce((acc, item) => acc + (parseFloat(item.amount) || 0), 0);
-                const netBalance = totalGeneral - totalExpenses;
+                const netBalance = totalPaid - totalExpenses;
 
-                document.getElementById('financeIncomeTotal').textContent = formatMoney(totalGeneral);
+                document.getElementById('financeIncomeTotal').textContent = formatMoney(totalPaid);
                 document.getElementById('financeExpenseTotal').textContent = formatMoney(totalExpenses);
                 document.getElementById('financeBalanceTotal').textContent = formatMoney(netBalance);
 
@@ -1512,24 +1683,31 @@
                         `).join('');
                 }
 
-                renderCharts(totalGeneral, totalExpenses, filteredExpenses);
+                renderCharts(totalPaid, totalPending, totalExpenses, filteredExpenses);
             } finally {
                 isRefreshing = false;
             }
         }
 
-        // Capturar la fecha de registro cuando agendas una nueva sesión desde el formulario izquierdo
+        // Guardar adelanto, saldo y fecha de registro al agendar nueva sesión
         const bookingForm = document.getElementById('bookingForm');
         if (bookingForm) {
             bookingForm.addEventListener('submit', () => {
                 const name = document.getElementById('bookingName').value.trim();
                 const programmedDate = document.getElementById('bookingDate').value;
                 const bookedDate = bookingCreatedDateInput.value || toLocalDateStr();
+                const deposit = parseFloat(newDepositInput.value) || 0;
+                const remaining = parseFloat(newRemainingInput.value) || 0;
+
                 if (name && programmedDate) {
                     const overrides = loadJsonStorage(BOOKING_OVERRIDES_KEY, {});
-                    // Guarda la fecha en que se agendó asociada al cliente y fecha programada
-                    const tempKey = `${name.toLowerCase()}_${programmedDate}_0`;
-                    overrides[tempKey] = { ...(overrides[tempKey] || {}), bookedDate };
+                    const cardKey = `${name.toLowerCase()}_${programmedDate}`;
+                    overrides[cardKey] = {
+                        ...(overrides[cardKey] || {}),
+                        bookedDate,
+                        deposit,
+                        remaining
+                    };
                     saveJsonStorage(BOOKING_OVERRIDES_KEY, overrides);
                 }
             }, true);
