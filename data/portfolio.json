@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1797552556682",
+      "name": "Carla Guerrero Suárez",
+      "dni": "74220359",
+      "phone": "951222543",
+      "price": 350,
+      "transport": 0,
+      "date": "2026-12-18",
+      "type": "Sesión Fotográfica",
+      "notes": "Chiclayo - Univercidad Señor de Sipan",
+      "status": "Agendada"
+    },
+    {
       "id": "1797127423502",
       "name": "Rosemery Vásquez Heras",
       "dni": "26723328",
