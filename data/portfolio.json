@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1797552691518",
+      "name": "Gardy Mendoza Linares",
+      "dni": "46081685",
+      "phone": "950485089",
+      "price": 280,
+      "transport": 0,
+      "date": "2026-12-20",
+      "type": "Sesión Fotográfica",
+      "notes": "Salón de eventos la Marqueza",
+      "status": "Agendada"
+    },
+    {
       "id": "1797552556682",
       "name": "Carla Guerrero Suárez",
       "dni": "74220359",
