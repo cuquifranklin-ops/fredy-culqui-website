@@ -201,6 +201,23 @@
   ],
   "items": [
     {
+      "id": "1797728916351",
+      "title": "18 Años",
+      "category": "18-anos",
+      "projectType": "Sesión Fotográfica",
+      "client": "",
+      "year": "2026",
+      "description": "Baños",
+      "type": "image",
+      "src": "assets/uploads/1797728909618_DSC09472-Editar-2.jpg",
+      "gallery": [
+        "assets/uploads/1797728912631_DSC09486-Editar.jpg",
+        "assets/uploads/1797728914448_DSC09587-Editar.jpg"
+      ],
+      "tags": [],
+      "featured": false
+    },
+    {
       "id": "1797048477000",
       "title": "B/N",
       "category": "retratos",
