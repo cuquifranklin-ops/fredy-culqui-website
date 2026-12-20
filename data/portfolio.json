@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1797790512990",
+      "name": "García sonac Olga",
+      "dni": "71205709",
+      "phone": "996864642",
+      "price": 200,
+      "transport": 0,
+      "date": "2026-12-20",
+      "type": "Sesión Fotográfica",
+      "notes": "Estudio",
+      "status": "Agendada"
+    },
+    {
       "id": "1797552691518",
       "name": "Gardy Mendoza Linares",
       "dni": "46081685",
