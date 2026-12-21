@@ -31,6 +31,18 @@
   ],
   "bookings": [
     {
+      "id": "1797877163550",
+      "name": "Mercedes Vasquez",
+      "dni": "71197220",
+      "phone": "936078201",
+      "price": 100,
+      "transport": 0,
+      "date": "2026-12-21",
+      "type": "Sesión Fotográfica",
+      "notes": "Sesion Navideña en estudio",
+      "status": "Agendada"
+    },
+    {
       "id": "1797790512990",
       "name": "García sonac Olga",
       "dni": "71205709",
